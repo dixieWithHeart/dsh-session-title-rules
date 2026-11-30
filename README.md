@@ -103,7 +103,7 @@ Agent 改名记录单独存在 `~/.dsh/dsh-session-title-audit.json`，**与设�
 | POST | `/api/dsh-session-title-rules/rename` | 页面改名（`{ title }`） |
 | POST | `/api/dsh-session-title-rules/locale` | 客户端上报界面语言 |
 
-路由无鉴权（只接受本机进程访问；目标会话固定为宿主当前活跃会话，不接受外部传入 sessionId）。
+路由由入口统一做 DSH 连接准入；写请求另加同源校验。目标会话固定为宿主当前活跃会话，不接受外部传入 sessionId。
 
 ## 硬约束
 

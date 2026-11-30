@@ -62,8 +62,9 @@ const makeLogger = () => ({
   debug: () => {},
 })
 
-const HTTP_REQ = (method, body) => ({
+const HTTP_REQ = (method, body, headers = {}) => ({
   method,
+  headers,
   [Symbol.asyncIterator]: async function * () {
     if (body !== undefined) yield Buffer.from(body)
   },
@@ -85,7 +86,7 @@ const HTTP_RES = () => {
  * @param {boolean} opts.withTools - 是否提供 ctx.tools
  */
 function makeCtx ({ withProjections = true, withWebServer = true, withTools = true, withSessions = true, withSystemPrompt = true } = {}) {
-  const captured = { projection: null, tool: null, toolRegistrations: [], routes: [], listeners: {}, effects: 0, cells: new Map(), renames: [], contexts: [] }
+  const captured = { projection: null, tool: null, toolRegistrations: [], routes: [], listeners: {}, effects: 0, cells: new Map(), renames: [], contexts: [], connection: undefined }
   const ctx = {
     logger: makeLogger,
     effect: (fn) => { captured.effects++; const d = fn(); return typeof d === 'function' ? d : () => {} },
@@ -117,6 +118,7 @@ function makeCtx ({ withProjections = true, withWebServer = true, withTools = tr
     ctx.inject = (names, cb) => {
       cb({
         effect: ctx.effect,
+        get: (name) => (name === 'connection' ? captured.connection : undefined),
         webServer: { register: (route) => { captured.routes.push(route); return () => {} } },
       })
     }
@@ -349,6 +351,11 @@ async function main () {
     const currentRow = parsed && parsed.preview ? parsed.preview.current : null
     check('/state 把 Agent 改名标注为 agent',
       Boolean(currentRow) && currentRow.seq === 3 && currentRow.label === 'agent', JSON.stringify(currentRow))
+    captured.connection = { requestRejection: () => 401 }
+    const denied = HTTP_RES()
+    await stateRoute.handler(HTTP_REQ('GET'), denied)
+    check('未认证请求返回 401', denied.out.status === 401, String(denied.out.status))
+    captured.connection = { requestRejection: () => undefined }
   }
   if (setRoute) {
     const res = HTTP_RES()
@@ -378,6 +385,10 @@ async function main () {
     await setRoute.handler(HTTP_REQ('POST', JSON.stringify({ maxBytes: 40 })), otherRes)
     check('POST /set 改其它设置不重注册',
       captured.toolRegistrations.length === stable, String(captured.toolRegistrations.length))
+    const cross = HTTP_RES()
+    await setRoute.handler(HTTP_REQ('POST', JSON.stringify({ maxBytes: 48 }), { origin: 'http://evil.example', host: '127.0.0.1:3080' }), cross)
+    check('跨站写请求返回 403', cross.out.status === 403, String(cross.out.status))
+    captured.connection = undefined
   }
 
   // ---- 恢复路由 -------------------------------------------------------------------------
