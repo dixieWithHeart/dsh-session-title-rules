@@ -1,7 +1,7 @@
 /**
  * 工具定义：给模型一个直接控制会话标题的入口。
  *
- * 宿主 `ctx.tools.register()` 的硬契约（缺一样就注册失败，表现为「插件 active 但工具不存在」）：
+ * 宿主 `ctx.tools.register()` 的硬契约（缺一样就注册失败，表现为“插件 active 但工具不存在”）：
  *   · `output` 必须存在，且 `output.render` 是函数
  *   · `parameters` 是原生 JSON Schema 本体，不是 defineTool 的 spec 简写
  *   · `output.schema` 走受支持子集：object 必须显式写 `additionalProperties`，
@@ -75,7 +75,7 @@ export function createToolDefinition ({ view, inspect, setTitle, onSession, desc
       const result = typeof inspect === 'function'
         ? inspect(session, title)
         : { ok: false, reason: 'inspect-unavailable' }
-      // ok 只表示「检查这个动作完成了」；valid 才是「标题可以写入」，避免与 set 的 ok 混淆。
+      // ok 只表示“检查这个动作完成了”；valid 才是“标题可以写入”，避免与 set 的 ok 混淆。
       // 注意：返回值会做 lossless JSON 快照，不能带 undefined 键（成功时没有 reason）。
       const checked = {
         ok: true,

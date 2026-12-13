@@ -305,7 +305,7 @@ async function main () {
     check('工具 check 识别复读首条消息',
       echoed.findings.some((f) => f.code === 'echoes-first-message'), JSON.stringify(echoed.findings))
 
-    // 让 rename 返回与下一条标题事件相同的 seq，才能验「/state 把 Agent 改名标成 agent」
+    // 让 rename 返回与下一条标题事件相同的 seq，才能验“/state 把 Agent 改名标成 agent”
     captured.nextSeq = 3
     const set = await t.execute({ action: 'set', title: '新标题' }, { agent })
     check('工具 set 调用 rename', set.ok === true && captured.renames.length === 1 && captured.renames[0].title === '新标题', JSON.stringify(set))
@@ -453,13 +453,13 @@ async function main () {
     check(`${scenario.label} 时 apply 不抛错`, err === null, err ? String(err.message) : '')
   }
 
-  // ---- 设置页：无感保存（复制模板后防止被改回「保存按钮」模式）------------------------------
+  // ---- 设置页：无感保存（复制模板后防止被改回“保存按钮”模式）------------------------------
   let clientText = ''
   try { clientText = readFileSync(join(ROOT, 'client.js'), 'utf8') } catch { /* 纯宿主插件没有 client.js */ }
   if (clientText) {
     check('设置页文本输入失焦即保存', clientText.includes('onBlur:'), '输入框缺少 onBlur 保存')
     check('保存带并发序号（过期响应会被丢弃）', clientText.includes('saveSeq'), '缺少 saveSeq 防护')
-    check('设置页不再渲染保存按钮', !clientText.includes("'保存')"), '仍有「保存」按钮，应改为无感保存')
+    check('设置页不再渲染保存按钮', !clientText.includes("'保存')"), '仍有“保存”按钮，应改为无感保存')
     // 单页轻量（0.5.0）：不再有页签、统计区块与恢复流程，防止结构回潮
     check('设置页是单页（无页签）',
       !clientText.includes('TABS') && !clientText.includes('tabBar') && !clientText.includes('StatsCard'))

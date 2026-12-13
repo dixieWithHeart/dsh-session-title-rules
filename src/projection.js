@@ -1,5 +1,5 @@
 /**
- * 会话投影：把 `session/title` 事件折成「当前标题 + 历史」。
+ * 会话投影：把 `session/title` 事件折成“当前标题 + 历史”。
  *
  * 依据官方 practices：由日志派生的每会话状态放 `ctx.sessionProjections`，
  * 不要订阅 `session/event` 再重扫 `session.events`。
@@ -27,7 +27,7 @@ export const stateSchema = {
   },
 }
 
-/** 空状态。`firstUserText` 供质量检查判断「标题是不是复读首条消息」。 */
+/** 空状态。`firstUserText` 供质量检查判断“标题是不是复读首条消息”。 */
 export function initialState () {
   return { title: null, kind: null, time: null, history: [], firstUserText: null }
 }
@@ -37,7 +37,7 @@ export function initialState () {
  *
  * 字段依据宿主源码（`dsh-session-title/src/index.ts` 的 `sessionTitleUserMessageOf`）：
  * `data.source.kind === 'user'` 才是人发的；文本在 `data.content` 的 text 块里。
- * 子 agent、系统消息都不算「首条用户消息」。
+ * 子 agent、系统消息都不算“首条用户消息”。
  */
 export function firstUserTextOf (event) {
   if (!event || event.type !== 'user/message') return null

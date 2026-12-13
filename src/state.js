@@ -4,7 +4,7 @@
  * 来源标注是这里的核心：
  * 宿主只把标题来源分成 `fallback`（首条消息回退）、`provider`（官方 LLM 生成）、`user`（显式改名），
  * 而**Agent 调工具改名也是 `user`**——`rename()` 不接受自定义来源。
- * 所以「Agent 改的」与「人改的」只能靠插件自己的记账、按 `eventSeq` 对齐来区分。
+ * 所以“Agent 改的”与“人改的”只能靠插件自己的记账、按 `eventSeq` 对齐来区分。
  */
 
 import { PROJECTION_KEY, SOURCE } from './constants.js'
@@ -27,7 +27,7 @@ function editKey (sessionId, seq) {
 }
 
 /**
- * 给历史条目打上「这次是 Agent 改的」标记。
+ * 给历史条目打上“这次是 Agent 改的”标记。
  * @param {Array<object>} entries - 最新在前
  * @param {Array<object>} edits - 插件记账（含 sessionId / seq / via）
  * @param {string} sessionId
@@ -35,7 +35,7 @@ function editKey (sessionId, seq) {
 export function markAgent (entries, edits, sessionId) {
   const keys = new Set(
     (Array.isArray(edits) ? edits : [])
-      // 只有工具调用（via=tool）算「Agent 改的」；页面手动改名（via=ui）仍归用户
+      // 只有工具调用（via=tool）算“Agent 改的”；页面手动改名（via=ui）仍归用户
       .filter((edit) => edit && edit.via === 'tool' && edit.sessionId === sessionId && edit.seq !== null && edit.seq !== undefined)
       .map((edit) => editKey(sessionId, edit.seq)),
   )

@@ -1,11 +1,11 @@
 /**
  * 插件的全部常量与静态表。
  *
- * 集中成文的原因：这些值是「配置契约」——设置页、HTTP 路由、工具三处都要读，
+ * 集中成文的原因：这些值是“配置契约”——设置页、HTTP 路由、工具三处都要读，
  * 放在一起改一处即可，避免在多个文件里各写一份而漂移。
  */
 
-export const VERSION = '0.6.1'
+export const VERSION = '0.6.2'
 
 /** 投影单元 key。改它等于放弃历史 cell，需同步 projection.js 的 stateVersion。 */
 export const PROJECTION_KEY = 'titleAudit'
@@ -45,7 +45,7 @@ export const MAX_PROMPT_CHARS = 2000
 
 /**
  * 工具描述的内置默认值。
- * 模型靠它判断「什么时候该调这个工具」，所以单独成常量：用户可在设置页覆盖，
+ * 模型靠它判断“什么时候该调这个工具”，所以单独成常量：用户可在设置页覆盖，
  * 覆盖为空串时回退到这里。
  */
 export const DEFAULT_TOOL_DESCRIPTION = 'Read or change this session\'s title. Use set when the topic has drifted enough that the current title misleads; do not rename for small talk, thanks, or follow-up details. Titles are capped at 80 UTF-8 bytes and truncated at a character boundary. check evaluates a candidate title (byte cap, symbols only, too short or too long, path-like, or merely repeating the opening user message) without writing; set also returns those findings as warnings. history shows each title with its origin (agent / user / provider / fallback), so you can tell whether the user renamed it by hand or it was generated automatically.'
@@ -67,7 +67,7 @@ export const DEFAULTS = {
   maxBytes: MAX_TITLE_BYTES,
   /** 历史里是否显示官方自动生成的标题（provider / fallback） */
   showProviderTitles: true,
-  /** 是否向模型注入「怎么用这个工具」的恒定规范 */
+  /** 是否向模型注入“怎么用这个工具”的恒定规范 */
   injectGuidance: true,
   /** 界面语言：客户端上报，决定注入中文还是英文规范 */
   uiLocale: 'zh',
@@ -94,7 +94,7 @@ export const GUIDANCE_ORDER = 120
 export const GUIDANCE_ZH = [
   '你有 session_title 工具，用来维护当前会话的标题。',
   '- 何时改：话题明显偏离原标题（换任务、换主题）时，用 set 给出 8–16 字、抓住主题实质的标题。',
-  '- 何时不改：闲聊、致谢、追问细节、同一任务内的推进都不改；不要为了「更漂亮」而改名。',
+  '- 何时不改：闲聊、致谢、追问细节、同一任务内的推进都不改；不要为了“更漂亮”而改名。',
   '- 先看再改：history 会给出每条标题的来源。label=user 表示用户手动改过，除非话题明显漂移不要覆盖；label=provider 是自动生成，可放心替换。',
   '- 约束：标题按 UTF-8 字节计，上限 80 字节（中文约 26 字）；改名会让官方自动命名停止更新，不要频繁改。',
 ].join('\n')

@@ -8,7 +8,7 @@
 dsh plugin add dsh-session-title-rules
 ```
 
-包自带 `cordis.patch.yml`，装完自动插入宿主行。刷新页面后在「设置 → 会话标题」里调。
+包自带 `cordis.patch.yml`，装完自动插入宿主行。刷新页面后在“设置 → 会话标题”里调。
 
 ## 工具：`session_title`
 
@@ -43,23 +43,23 @@ dsh plugin add dsh-session-title-rules
 ## 来源怎么区分
 
 宿主只把来源分成三类：`fallback`（首条消息回退）、`provider`（官方 LLM 生成）、`user`（显式改名）。
-**Agent 调 `rename()` 与你在界面上改名，宿主都记成 `user`**——所以「Agent 改的」与「你改的」靠本插件自己记账，按 `eventSeq` 对齐：
+**Agent 调 `rename()` 与你在界面上改名，宿主都记成 `user`**——所以“Agent 改的”与“你改的”靠本插件自己记账，按 `eventSeq` 对齐：
 
 - 记账写在审计文件 `~/.dsh/dsh-session-title-audit.json`（最多 100 条，`via` 区分 `tool` / `ui`），重启后不会把 Agent 改名错标成人工；
 - 历史条目的 `label` 依次判定：`agent`（有 tool 记账）→ `provider` → `fallback` → `user`。
 
 ## 注入给模型的规范
 
-工具描述只能写「这个工具是什么」，写不下「什么时候该用、什么时候不该用」。所以插件额外注入一段**恒定**规范：
+工具描述只能写“这个工具是什么”，写不下“什么时候该用、什么时候不该用”。所以插件额外注入一段**恒定**规范：
 
 - 载体：`ctx.systemPrompt.context()`（不是 `section()`——`complete: true` 的 persona 会把 section 整体裁掉；也不是 `agent.inject()`——那是每轮一条真消息）。
 - 内容：何时改名 / 何时不改 / 先看 `history` 的来源再改 / 字节上限与改名副作用。
 - 成本：恒定文本，内容不变就不重复发送，只在首次与切换语言时各付一次（约 300 token）。
 - 语言：跟随界面语言（客户端把 `ctx.locale` 的当前语言上报到插件，中文环境注中文、英文环境注英文）。
 - 开关：`injectGuidance`（默认开）。
-- 自定义：设置页「模型提示词」可改本段与工具描述，留空用内置默认。
+- 自定义：设置页“模型提示词”可改本段与工具描述，留空用内置默认。
 
-分工：本插件只放「工具自述」这类恒定规范；动态/用户自定义的注入交给 `dsh-conditional-rules`。
+分工：本插件只放“工具自述”这类恒定规范；动态/用户自定义的注入交给 `dsh-conditional-rules`。
 
 ## 模型提示词
 
@@ -70,7 +70,7 @@ dsh plugin add dsh-session-title-rules
 | `toolDescription` | 模型看到的工具描述（何时调 `session_title`） | 保存后立即重新注册工具 |
 | `guidanceZh` / `guidanceEn` | 注入规范，按界面语言各一份 | 下一轮装配即生效（注入函数每次读设置） |
 
-留空 = 内置默认；「恢复默认」清空当前语言那份与工具描述。切换界面语言后再编辑另一语言版本。两段文本上限均为 2000 字符。
+留空 = 内置默认；“恢复默认”清空当前语言那份与工具描述。切换界面语言后再编辑另一语言版本。两段文本上限均为 2000 字符。
 
 ## 设置页
 
@@ -82,7 +82,7 @@ dsh plugin add dsh-session-title-rules
 4. **模型提示词**（常驻）：工具描述与当前语言的注入规范，失焦保存、可恢复默认。
 5. **一行统计**：标题事件数、改名次数（Agent + 你）、平均字节。
 
-历史列表、回退按钮、审计导出与「Agent 记录」页已移除：历史只通过工具 `history` 给模型看，审计文件仍保留用于区分 Agent 与人工改名。
+历史列表、回退按钮、审计导出与“Agent 记录”页已移除：历史只通过工具 `history` 给模型看，审计文件仍保留用于区分 Agent 与人工改名。
 
 文案走 `ctx.locale`（命名空间 `sessionTitleRules`，中英齐全）。
 
@@ -125,7 +125,7 @@ node ..\..\tools\test-locale.mjs client.js          # 19 条：双语
 - 只覆盖当前活跃会话的历史；跨会话的标题历史不做。
 - `agentEdits` 里 `seq` 为空时（极少数宿主路径）无法与历史对齐，该条显示为 `user`。
 - 历史条数上限 50（投影状态），更早的标题需要看会话日志。
-- `check` 的「复读首条消息」只比对投影里保留的前 400 字符。
+- `check` 的“复读首条消息”只比对投影里保留的前 400 字符。
 
 ## License
 

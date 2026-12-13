@@ -3,7 +3,7 @@
 // 注册一个设置页（settings.section）。契约：
 //   · window.__ModuleLoader__.load({ id, factory }) —— id 必须等于包名
 //   · factory 里的 require 只认白名单模块（react 等），不能 import 项目内相对路径
-//     → 所以本文件不拆，按「常量 / 纯函数 / store / 样式 / 设置页 / 注册」六个分区组织，
+//     → 所以本文件不拆，按“常量 / 纯函数 / store / 样式 / 设置页 / 注册”六个分区组织，
 //       每区有 `═══ n. xxx ═══` 锚点，修改时按锚点定位，不要跨区大范围替换
 //   · 通用控件与样式来自共享 UI 基座（`// @ui-kit v…` 段）；改基座后跑
 //     `node tools/sync-ui-kit.mjs` 同步，`node tools/check-ui-kit.mjs` 校验
@@ -11,7 +11,7 @@
 //   · 样式只用 --dsw-alias-* 主题 token，且都带 fallback
 //
 // 设置页上的每个样式键都必须真实存在：少一个（如 S.btn）会在渲染时抛
-// `S.btn is not a function`，表现为「左侧导航出现、右边一片空白」。
+// `S.btn is not a function`，表现为“左侧导航出现、右边一片空白”。
 // node --check 查不出这类问题，用 `node tools/test-client-render.mjs <client.js>` 自证。
 
 window.__ModuleLoader__.load({
@@ -57,7 +57,7 @@ window.__ModuleLoader__.load({
       guidanceOff: '已关闭',
       guidanceEmpty: '未注入：模型只看到工具描述。',
       guidanceToggle: '注入使用规范',
-      guidanceToggleDesc: '开启：向模型注入一段固定的「何时该改标题」说明；关闭：只靠工具描述。',
+      guidanceToggleDesc: '开启：向模型注入一段固定的“何时该改标题”说明；关闭：只靠工具描述。',
       saved: '已保存',
       saving: '保存中…',
       saveFailed: '保存失败：{msg}',
@@ -514,7 +514,7 @@ window.__ModuleLoader__.load({
     }
 
     // ═══ 6. 设置页（slot: settings.section）═════════════════════════════
-    /** UTF-8 字节数，用来展示「80 字节还剩多少」。 */
+    /** UTF-8 字节数，用来展示“80 字节还剩多少”。 */
     function byteLength (text) {
       try { return new TextEncoder().encode(String(text || '')).length } catch { return String(text || '').length }
     }

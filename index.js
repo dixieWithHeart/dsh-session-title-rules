@@ -16,10 +16,10 @@
  *
  * 四条容易被踩到的装配规则：
  *   1. 可选服务必须判断存在性（`ctx.inject` / `ctx.sessionProjections` / `ctx.tools`）——
- *      缺一个就整段抛错，会把工具注册一起带走，表现为「插件 active 但什么都不工作」
+ *      缺一个就整段抛错，会把工具注册一起带走，表现为“插件 active 但什么都不工作”
  *   2. 所有注册都放进 `ctx.effect`，返回清理函数
  *   3. 工具注册要 try/catch：注册失败是静默的，不记日志就查不出来
- *   4. 不放「`enabled: false` 就 apply 早退」——那会让设置页也打不开，用户无法自行恢复
+ *   4. 不放“`enabled: false` 就 apply 早退”——那会让设置页也打不开，用户无法自行恢复
  *
  * @module dsh-session-title-rules
  */
@@ -82,7 +82,7 @@ export function apply (ctx, config) {
   const sessionTitle = ctx.sessionTitle
   if (!sessionTitle) log.warn('sessionTitle unavailable: renaming is disabled, reading may still work')
 
-  /** 会话存储：用来给「设置页打开时还没有工具调用」的场景找活跃会话。 */
+  /** 会话存储：用来给“设置页打开时还没有工具调用”的场景找活跃会话。 */
   const sessions = ctx.sessions
 
   /** 宿主最近一次交给我们的活跃会话（工具 / 事件 / 路由都会更新它）。 */
@@ -118,7 +118,7 @@ export function apply (ctx, config) {
     return projections.register(projection)
   })
 
-  // ── 给模型注入「怎么用这个工具」的恒定规范 ───────────────────────────────
+  // ── 给模型注入“怎么用这个工具”的恒定规范 ───────────────────────────────
   // 用 context() 而不是 section()：本机 persona 是 complete 形态，section 会被整体裁掉（踩坑 32）。
   // 文本必须恒定：运行时上下文快照整段比较、整段发送（踩坑 36），易变内容会拖着重发。
   const systemPrompt = ctx.systemPrompt
@@ -144,7 +144,7 @@ export function apply (ctx, config) {
 
   /**
    * 质量检查（纯函数）：`check` action 与 `set` 前的提示共用同一次判定。
-   * 需要会话投影里的首条用户消息，用来识别「标题只是复读首条消息」。
+   * 需要会话投影里的首条用户消息，用来识别“标题只是复读首条消息”。
    */
   const inspect = (session, rawTitle) => {
     const state = readState({ projections, log, session })
@@ -241,7 +241,7 @@ export function apply (ctx, config) {
       sessionId: session ? sessionId : '',
       current: view.current,
       total: view.total,
-      // 统计用全量（不受「显示自动标题」开关影响），否则关掉开关统计会失真
+      // 统计用全量（不受“显示自动标题”开关影响），否则关掉开关统计会失真
       stats: summarize(marked),
       maxBytes: settings.maxBytes,
       maxPromptChars: MAX_PROMPT_CHARS,

@@ -13,5 +13,5 @@
         maxBytes: 80
         # 历史里是否显示官方自动生成的标题（provider / fallback）
         showProviderTitles: true
-        # 是否向模型注入「怎么用 session_title」的恒定规范（走 systemPrompt.context）
+        # 是否向模型注入“怎么用 session_title”的恒定规范（走 systemPrompt.context）
         injectGuidance: true

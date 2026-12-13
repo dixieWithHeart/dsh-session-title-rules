@@ -72,7 +72,7 @@ function coreOf (text) {
 
 /**
  * 标题是否只是首条用户消息的复读。
- * 只认「标题是首条的开头」或「标题把整条首条包住」两种，避免把摘要误判成复读。
+ * 只认“标题是首条的开头”或“标题把整条首条包住”两种，避免把摘要误判成复读。
  */
 export function echoesFirstMessage (title, firstUserText) {
   if (typeof firstUserText !== 'string') return false
