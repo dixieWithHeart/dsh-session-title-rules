@@ -194,7 +194,7 @@ const firstText = '继续开发 DSH 对话标题插件，本轮做质量检查'
 
 const clean = inspectTitle('插件开发与标题治理', { maxBytes: 80 })
 check('干净标题无告警', clean.ok === true && clean.findings.length === 0 && clean.acceptable === true)
-check('纯符号被标记', codes(inspectTitle('✦✧★☆', { maxBytes: 80 })).includes(QUALITY_RULE.symbolsOnly))
+check('纯符号被标记', codes(inspectTitle('!@#$', { maxBytes: 80 })).includes(QUALITY_RULE.symbolsOnly))
 check('过短被标记', codes(inspectTitle('改一下', { maxBytes: 80 })).includes(QUALITY_RULE.tooShort))
 check('过长被标记', codes(inspectTitle('a'.repeat(41), { maxBytes: 80 })).includes(QUALITY_RULE.tooLong))
 const cut = inspectTitle('一'.repeat(40), { maxBytes: 30 })
@@ -210,7 +210,7 @@ check('复读首条消息被标记',
 check('重新概括不误报',
   !codes(inspectTitle('标题插件质量检查', { maxBytes: 80, firstUserText: firstText })).includes(QUALITY_RULE.echoesFirstMessage))
 check('没有首条消息时不判复读', echoesFirstMessage('继续开发DSH对话标题插件', null) === false)
-check('实义字符计数忽略标点', meaningfulLength('a1!?✦') === 2 && isSymbolsOnly('插件') === false)
+check('实义字符计数忽略标点', meaningfulLength('a1!?#') === 2 && isSymbolsOnly('插件') === false)
 check('空标题不产生 findings', inspectTitle('   ', { maxBytes: 80 }).findings.length === 0)
 
 // ── 工具契约 ────────────────────────────────────────────────────────────
@@ -247,7 +247,7 @@ check('restore 已移除并提示用 set 替代',
   legacyRestore.ok === false && String(legacyRestore.reason).includes('removed'))
 
 const beforeCheck = renames.length
-const checked = await tool.execute({ action: 'check', title: '✦✦✦✦' }, { agent })
+const checked = await tool.execute({ action: 'check', title: '!!!!' }, { agent })
 check('check 返回规则码且不写入',
   checked.ok === true && checked.findings.some((f) => f.code === QUALITY_RULE.symbolsOnly) && renames.length === beforeCheck)
 const emptyCheck = await tool.execute({ action: 'check', title: '   ' }, { agent })

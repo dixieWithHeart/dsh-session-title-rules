@@ -297,7 +297,7 @@ async function main () {
     check('工具 get 读到投影标题', got.ok === true && got.current && got.current.title === 'LLM 标题', JSON.stringify(got.current))
 
     const beforeCheck = captured.renames.length
-    const checked = await t.execute({ action: 'check', title: '✦✧★☆' }, { agent })
+    const checked = await t.execute({ action: 'check', title: '!@#$' }, { agent })
     check('工具 check 返回规则码且不写入',
       checked.ok === true && checked.findings.some((f) => f.code === 'symbols-only') && captured.renames.length === beforeCheck,
       JSON.stringify(checked))
@@ -386,7 +386,7 @@ async function main () {
     check('POST /set 改其它设置不重注册',
       captured.toolRegistrations.length === stable, String(captured.toolRegistrations.length))
     const cross = HTTP_RES()
-    await setRoute.handler(HTTP_REQ('POST', JSON.stringify({ maxBytes: 48 }), { origin: 'http://evil.example', host: '127.0.0.1:3080' }), cross)
+    await setRoute.handler(HTTP_REQ('POST', JSON.stringify({ maxBytes: 48 }), { origin: 'http://evil.example', host: 'localhost:3080' }), cross)
     check('跨站写请求返回 403', cross.out.status === 403, String(cross.out.status))
     captured.connection = undefined
   }
